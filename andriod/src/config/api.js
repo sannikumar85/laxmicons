@@ -1,4 +1,4 @@
-import Constants from "expo-constants";
+﻿import Constants from "expo-constants";
 import { Platform } from "react-native";
 
 function expoDevelopmentHost() {
@@ -8,7 +8,7 @@ function expoDevelopmentHost() {
   catch { return hostUri.split(":")[0]; }
 }
 const expoHost = __DEV__ ? expoDevelopmentHost() : "";
-const apiHost = expoHost || (Platform.OS === "android" ? "10.0.2.2" : "localhost");
+const apiHost = expoHost || (Platform.OS === "android" ? "192.168.1.9" : "localhost");
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL || `http://${apiHost}:5000/api`).replace(/\/$/, "");
 export const SERVER_URL = API_URL.replace(/\/api$/, "");
 let accessToken = null;
@@ -108,6 +108,7 @@ export function assetUrl(path) {
   if (!path || /^https?:\/\//i.test(path)) return path;
   return `${SERVER_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
+
 
 
 

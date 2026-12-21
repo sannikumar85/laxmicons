@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 import {
   FiGrid,
@@ -116,7 +116,12 @@ function AdminSidebar({
 
         <div className="h-[72px] px-5 flex items-center justify-between border-b border-white/10">
 
-          <div className="flex items-center gap-3">
+          <Link
+            to="/"
+            onClick={onClose}
+            className="flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400"
+            aria-label="Go to website home"
+          >
 
             <div
               className="
@@ -142,9 +147,9 @@ function AdminSidebar({
                 CONSTRUCTION
               </p>
 
-            </div>
-
           </div>
+
+          </Link>
 
           <button
             type="button"

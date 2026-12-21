@@ -1,145 +1,89 @@
 import {
-  FiShield,
-  FiEdit3,
   FiClock,
+  FiEdit3,
   FiMessageCircle,
+  FiShield,
 } from "react-icons/fi";
+import ScrollReveal from "./ScrollReveal";
 
 const reasons = [
   {
     icon: FiShield,
-    title: "Quality First",
+    title: "Quality-focused workmanship",
     description:
-      "We focus on reliable construction practices and quality materials.",
+      "Attention to materials and workmanship helps keep the finished work aligned with the agreed scope.",
   },
   {
     icon: FiEdit3,
-    title: "Planned Execution",
+    title: "Thoughtful project planning",
     description:
-      "Every project starts with clear planning and practical execution.",
+      "Discuss scope, resources and practical requirements before work moves ahead.",
   },
   {
     icon: FiClock,
-    title: "Timely Delivery",
+    title: "Transparent progress updates",
     description:
-      "We maintain structured project planning to keep work on track.",
+      "Keep up with the work in progress, decisions needed and upcoming steps.",
   },
   {
     icon: FiMessageCircle,
-    title: "Clear Communication",
+    title: "Clear communication",
     description:
-      "Clients stay informed throughout the important stages of the project.",
+      "Have a direct conversation about requirements, questions and project decisions.",
   },
 ];
 
 function WhyChooseUs() {
   return (
-    <section className="py-20 sm:py-24 lg:py-28 bg-white">
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
-
-          {/* ================= IMAGE ================= */}
-
-          <div className="relative">
-
-            <div className="rounded-3xl overflow-hidden">
-
-              <img
-                src="/images/about-construction.jpg"
-                alt="Laxmi Construction team and project"
-                className="h-[300px] w-full object-cover transition-transform duration-700 hover:scale-[1.02] sm:h-[500px]"
-              />
-
-            </div>
-
-            {/* Floating card */}
-
-            <div className="absolute -bottom-5 right-3 max-w-[200px] rounded-2xl border border-slate-100 bg-white p-4 shadow-xl sm:-bottom-6 sm:right-8 sm:max-w-[230px] sm:p-6">
-
-              <p className="text-3xl font-bold text-[#0F2D4A]">
-                100%
-              </p>
-
-              <p className="text-sm text-slate-500 mt-1">
-                Focus on quality & client satisfaction
-              </p>
-
-              <div className="mt-4 h-1 w-14 bg-orange-500 rounded-full" />
-
-            </div>
-
+    <section className="bg-white py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+        <ScrollReveal className="relative">
+          <div className="overflow-hidden rounded-3xl">
+            <img
+              src="/images/hero-construction.jpg"
+              alt="Construction work at a building site"
+              className="h-[300px] w-full object-cover transition-transform duration-700 hover:scale-[1.02] sm:h-[500px]"
+              loading="lazy"
+            />
           </div>
+        </ScrollReveal>
 
-          {/* ================= CONTENT ================= */}
-
-          <div>
-
-            <p className="text-orange-500 text-sm font-bold tracking-[0.2em] uppercase mb-3">
+        <div>
+          <ScrollReveal>
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#E65F0D]">
               Why Laxmi Construction
             </p>
-
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F2D4A] leading-tight">
-
-              Built On Quality.
-
-              <span className="block text-slate-400">
-                Driven By Trust.
+            <h2 className="text-3xl font-bold leading-tight text-[#102A43] sm:text-4xl lg:text-5xl">
+              Built on trust. Driven by quality.
+              <span className="block text-[#687786]">
+                Through thoughtful work.
               </span>
-
             </h2>
-
-            <p className="mt-6 text-slate-500 leading-7 max-w-xl">
-              Construction is more than putting materials together.
-              It is about creating spaces that people can depend on.
-              Our approach combines planning, workmanship and communication.
+            <p className="mt-6 max-w-xl leading-7 text-[#687786]">
+              A successful project needs more than a good plan. It needs
+              people who listen, take responsibility and keep you informed.
             </p>
+          </ScrollReveal>
 
-            {/* Reasons */}
-
-            <div className="mt-9 grid sm:grid-cols-2 gap-6">
-
-              {reasons.map((reason) => {
-
-                const Icon = reason.icon;
-
-                return (
-                  <div
-                    key={reason.title}
-                    className="flex gap-4"
-                  >
-
-                    <div className="w-11 h-11 shrink-0 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center">
-
-                      <Icon size={20} />
-
-                    </div>
-
-                    <div>
-
-                      <h3 className="font-bold text-[#0F2D4A]">
-                        {reason.title}
-                      </h3>
-
-                      <p className="text-sm text-slate-500 leading-6 mt-1">
-                        {reason.description}
-                      </p>
-
-                    </div>
-
+          <div className="mt-9 grid gap-6 sm:grid-cols-2">
+            {reasons.map(({ icon: Icon, title, description }, index) => (
+              <ScrollReveal key={title} delay={index * 0.06}>
+                <article className="flex gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-[#E65F0D]">
+                    <Icon aria-hidden="true" size={20} />
+                  </span>
+                  <div>
+                    <h3 className="font-bold text-[#102A43]">{title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-[#687786]">
+                      {description}
+                    </p>
                   </div>
-                );
-              })}
-
-            </div>
-
+                </article>
+              </ScrollReveal>
+            ))}
           </div>
-
         </div>
-
       </div>
-
     </section>
   );
 }

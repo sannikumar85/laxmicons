@@ -1,28 +1,37 @@
 import Hero from "../../components/home/Hero";
+import HomeHighlights from "../../components/home/HomeHighlights";
+import AboutPreview from "../../components/home/AboutPreview";
 import ServicesPreview from "../../components/home/ServicesPreview";
-import Stats from "../../components/home/Stats";
 import FeaturedProjects from "../../components/home/FeaturedProjects";
 import WhyChooseUs from "../../components/home/WhyChooseUs";
-import Testimonials from "../../components/home/Testimonials";
+import ProjectProcess from "../../components/home/ProjectProcess";
+import ServiceAreas from "../../components/home/ServiceAreas";
+import FAQ from "../../components/home/FAQ";
 import HomeCTA from "../../components/home/HomeCTA";
 
 function Home() {
   return (
-    <>
+    <div className="home-page">
       <Hero />
 
-      <ServicesPreview />
+      <HomeHighlights />
 
-      <Stats />
+      <AboutPreview />
+
+      <ServicesPreview />
 
       <FeaturedProjects />
 
       <WhyChooseUs />
 
-      <Testimonials />
+      <ProjectProcess />
+
+      <ServiceAreas />
+
+      <FAQ />
 
       <HomeCTA />
-    </>
+    </div>
   );
 }
 

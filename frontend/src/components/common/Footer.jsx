@@ -1,24 +1,20 @@
 import { Link } from "react-router-dom";
-import logo from "../../assets/logos/logo1.png";
+import logo from "../../assets/logos/logo1-optimized.png";
+import { COMPANY_CONTACT } from "../../utils/constants";
 
 import {
   FiMapPin,
   FiPhone,
   FiMail,
   FiArrowUpRight,
+  FiArrowUp,
 } from "react-icons/fi";
-
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-} from "react-icons/fa";
 
 function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0F2D4A] text-white">
+    <footer className="bg-[#0B1F33] text-white">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -47,71 +43,13 @@ function Footer() {
               expert planning and professional consultancy.
             </p>
 
-            {/* Social */}
-
-            <div className="flex gap-3 mt-6">
-
-              <a
-                href="#"
-                aria-label="Facebook"
-                className="
-                  w-10
-                  h-10
-                  rounded-xl
-                  bg-white/10
-                  flex
-                  items-center
-                  justify-center
-                  text-white
-                  hover:bg-orange-500
-                  transition
-                  duration-200
-                "
-              >
-                <FaFacebookF size={15} />
-              </a>
-
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="
-                  w-10
-                  h-10
-                  rounded-xl
-                  bg-white/10
-                  flex
-                  items-center
-                  justify-center
-                  text-white
-                  hover:bg-orange-500
-                  transition
-                  duration-200
-                "
-              >
-                <FaInstagram size={16} />
-              </a>
-
-              <a
-                href="#"
-                aria-label="LinkedIn"
-                className="
-                  w-10
-                  h-10
-                  rounded-xl
-                  bg-white/10
-                  flex
-                  items-center
-                  justify-center
-                  text-white
-                  hover:bg-orange-500
-                  transition
-                  duration-200
-                "
-              >
-                <FaLinkedinIn size={16} />
-              </a>
-
-            </div>
+            <Link
+              to="/contact"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-orange-300 transition hover:text-white"
+            >
+              Discuss a project
+              <FiArrowUpRight aria-hidden="true" size={16} />
+            </Link>
 
           </div>
 
@@ -223,9 +161,7 @@ function Footer() {
                 />
 
                 <p className="text-sm text-slate-300 leading-6">
-                  Muzaffarpur, Bihar,
-                  <br />
-                  India
+                  {COMPANY_CONTACT.address}
                 </p>
 
               </div>
@@ -233,7 +169,7 @@ function Footer() {
               {/* Phone */}
 
               <a
-                href="tel:+919999999999"
+                href={COMPANY_CONTACT.phoneHref}
                 className="flex gap-3 group"
               >
 
@@ -243,7 +179,7 @@ function Footer() {
                 />
 
                 <span className="text-sm text-slate-300 group-hover:text-orange-400 transition">
-                  +91 99999 99999
+                  {COMPANY_CONTACT.phone}
                 </span>
 
               </a>
@@ -251,7 +187,7 @@ function Footer() {
               {/* Email */}
 
               <a
-                href="mailto:info@laxmiconstruction.com"
+                href={`mailto:${COMPANY_CONTACT.email}`}
                 className="flex gap-3 group"
               >
 
@@ -261,7 +197,7 @@ function Footer() {
                 />
 
                 <span className="text-sm text-slate-300 group-hover:text-orange-400 transition break-all">
-                  info@laxmiconstruction.com
+                  {COMPANY_CONTACT.email}
                 </span>
 
               </a>
@@ -282,26 +218,12 @@ function Footer() {
 
           <div className="flex items-center gap-5 sm:gap-7">
 
-            <Link
-              to="/"
-              className="text-xs sm:text-sm text-slate-400 hover:text-white transition"
-            >
-              Privacy Policy
-            </Link>
-
-            <Link
-              to="/"
-              className="text-xs sm:text-sm text-slate-400 hover:text-white transition"
-            >
-              Terms & Conditions
-            </Link>
-
             <a
-              href="#"
+              href="#top"
               className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-slate-400 hover:bg-orange-500 hover:text-white transition"
               aria-label="Back to top"
             >
-              <FiArrowUpRight size={15} />
+              <FiArrowUp size={15} />
             </a>
 
           </div>
