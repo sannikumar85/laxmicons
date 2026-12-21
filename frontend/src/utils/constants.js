@@ -7,6 +7,13 @@ export const APP_NAME = "Laxmi Construction";
 export const APP_DESCRIPTION =
   "Construction, consultancy and labour management services.";
 
+export const COMPANY_CONTACT = {
+  email: "laxmiconstruction8579@gmail.com",
+  phone: "+91 76004 07452",
+  phoneHref: "tel:+917600407452",
+  address: "Muzaffarpur, Bihar 843107, India",
+};
+
 
 // ========================================
 // USER ROLES

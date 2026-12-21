@@ -1,308 +1,292 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
-import logo from "../../assets/logos/logo1.png";
-
+import { COMPANY_CONTACT } from "../../utils/constants";
+import logo from "../../assets/logos/logo1-optimized.png";
 import {
-  FiMenu,
-  FiX,
-  FiPhone,
   FiArrowRight,
   FiChevronDown,
-  FiUser,
-  FiSettings,
   FiLogOut,
+  FiMenu,
+  FiPhone,
+  FiSettings,
+  FiUser,
+  FiX,
 } from "react-icons/fi";
+
+const navLinks = [
+  { name: "Home", path: "/" },
+  { name: "About Us", path: "/about" },
+  { name: "Services", path: "/services" },
+  { name: "Projects", path: "/projects" },
+  { name: "Careers", path: "/careers" },
+  { name: "Contact", path: "/contact" },
+];
 
 function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { user, isAuthenticated, logout } = useAuth();
+  const dashboardPath = user?.role === "admin" ? "/admin" : "/dashboard";
 
-  const navLinks = [
-    {
-      name: "Home",
-      path: "/",
-    },
-    {
-      name: "About",
-      path: "/about",
-    },
-    {
-      name: "Services",
-      path: "/services",
-    },
-    {
-      name: "Projects",
-      path: "/projects",
-    },
-    {
-      name: "Careers",
-      path: "/careers",
-    },
-    {
-      name: "Contact",
-      path: "/contact",
-    },
-  ];
+  useEffect(() => {
+    const updateScrollState = () => setScrolled(window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
 
-  const closeMobileMenu = () => {
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileOpen]);
+
+  const closeMenus = () => {
     setMobileOpen(false);
+    setProfileOpen(false);
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <nav
+        aria-label="Main navigation"
+        className={`mx-auto max-w-7xl rounded-2xl border border-white/60 bg-[#F5F3EF]/95 shadow-[0_12px_40px_rgba(11,31,51,0.12)] backdrop-blur-xl transition-all duration-300 ${
+          scrolled ? "shadow-[0_10px_32px_rgba(11,31,51,0.18)]" : ""
+        }`}
+      >
+        <div
+          className={`flex items-center justify-between gap-4 px-4 transition-[min-height,padding] duration-300 sm:px-6 ${
+            scrolled ? "min-h-16 py-2" : "min-h-[76px] py-3"
+          }`}
+        >
+          <Link
+            to="/"
+            onClick={closeMenus}
+            className="flex shrink-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F47721]"
+            aria-label="Laxmi Construction home"
+          >
+            <img
+              src={logo}
+              alt="Laxmi Construction"
+              className="site-nav-logo block shrink-0"
+              fetchPriority="high"
+            />
+          </Link>
 
-      <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 pt-3 sm:pt-4">
+          <div className="hidden items-center gap-5 xl:flex 2xl:gap-7">
+            {navLinks.map((link) => (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                end={link.path === "/"}
+                className={({ isActive }) =>
+                  `relative whitespace-nowrap py-2 text-[13px] font-semibold transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-[#F47721] after:transition-transform hover:text-[#E65F0D] hover:after:scale-x-100 ${
+                    isActive
+                      ? "text-[#E65F0D] after:scale-x-100"
+                      : "text-[#35485A]"
+                  }`
+                }
+              >
+                {link.name}
+              </NavLink>
+            ))}
+          </div>
 
-        <nav className="relative bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-lg shadow-slate-900/5 rounded-2xl">
-
-          {/* ================= TOP NAV ================= */}
-
-          <div className="h-[72px] sm:h-20 px-4 sm:px-6 flex items-center justify-between">
-
-            {/* ================= LOGO ================= */}
-
-            <Link
-              to="/"
-              onClick={closeMobileMenu}
-              className="flex items-center gap-2.5 sm:gap-3 group shrink-0"
+          <div className="hidden shrink-0 items-center gap-3 xl:flex">
+            <a
+              href={COMPANY_CONTACT.phoneHref}
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-[#35485A] transition-colors hover:text-[#E65F0D]"
             >
+              <FiPhone aria-hidden="true" size={16} />
+              <span>Call Us</span>
+            </a>
 
-              <div className="h-11 w-24 sm:h-14 sm:w-32 flex items-center overflow-hidden">
+            {isAuthenticated ? (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setProfileOpen((open) => !open)}
+                  aria-expanded={profileOpen}
+                  aria-haspopup="menu"
+                  className="flex max-w-48 items-center gap-2 rounded-xl border border-[#D8DEE4] bg-white/70 py-1.5 pl-2 pr-3 text-sm font-semibold text-[#183B56] transition-colors hover:border-[#F47721]/50"
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#102A43] text-xs font-bold text-white">
+                    {user?.name?.charAt(0).toUpperCase() || "U"}
+                  </span>
+                  <span className="max-w-24 truncate">{user?.name || "Account"}</span>
+                  <FiChevronDown
+                    aria-hidden="true"
+                    size={15}
+                    className={`shrink-0 transition-transform ${profileOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
 
-                <img
-                  src={logo}
-                  alt="Laxmi Construction"
-                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-                  fetchPriority="high"
-                />
-
+                {profileOpen && (
+                  <div
+                    role="menu"
+                    className="absolute right-0 top-full mt-2 w-52 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl"
+                  >
+                    <Link
+                      to={dashboardPath}
+                      role="menuitem"
+                      onClick={() => setProfileOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 transition-colors hover:bg-slate-50"
+                    >
+                      <FiUser aria-hidden="true" size={16} />
+                      Dashboard
+                    </Link>
+                    <Link
+                      to={user?.role === "admin" ? "/admin/settings" : "/dashboard/profile"}
+                      role="menuitem"
+                      onClick={() => setProfileOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 transition-colors hover:bg-slate-50"
+                    >
+                      <FiSettings aria-hidden="true" size={16} />
+                      {user?.role === "admin" ? "Settings" : "My profile"}
+                    </Link>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        logout();
+                        setProfileOpen(false);
+                      }}
+                      className="flex w-full items-center gap-3 border-t border-slate-100 px-4 py-3 text-left text-sm text-red-600 transition-colors hover:bg-red-50"
+                    >
+                      <FiLogOut aria-hidden="true" size={16} />
+                      Log out
+                    </button>
+                  </div>
+                )}
               </div>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-[#35485A] transition-colors hover:text-[#E65F0D]"
+                >
+                  Log in
+                </Link>
+                <Link
+                  to="/contact"
+                  className="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-[#F47721] px-4 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#E65F0D] hover:shadow-md"
+                >
+                  Get a Quote
+                  <FiArrowRight
+                    aria-hidden="true"
+                    size={16}
+                    className="transition-transform group-hover:translate-x-0.5"
+                  />
+                </Link>
+              </>
+            )}
+          </div>
 
-              <div className="hidden sm:block">
+          <button
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D8DEE4] bg-white text-[#102A43] transition-colors hover:border-[#F47721] hover:text-[#E65F0D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F47721] xl:hidden"
+            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+          >
+            {mobileOpen ? (
+              <FiX aria-hidden="true" size={21} />
+            ) : (
+              <FiMenu aria-hidden="true" size={21} />
+            )}
+          </button>
+        </div>
 
-                <p className="font-bold text-[#0F2D4A] text-sm leading-none tracking-wide">
-                  LAXMI
-                </p>
-
-                <p className="text-[9px] font-bold text-orange-500 tracking-[0.22em] mt-1">
-                  CONSTRUCTION
-                </p>
-
-              </div>
-
-            </Link>
-
-            {/* ================= DESKTOP NAV ================= */}
-
-            <div className="hidden lg:flex items-center gap-6 xl:gap-8">
-
+        {mobileOpen && (
+          <div
+            id="mobile-navigation"
+            className="border-t border-slate-200/80 px-4 pb-4 pt-3 sm:px-6 xl:hidden"
+          >
+            <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
-
                 <NavLink
-                  key={link.name}
+                  key={link.path}
                   to={link.path}
+                  end={link.path === "/"}
+                  onClick={closeMenus}
                   className={({ isActive }) =>
-                    `
-                    relative
-                    py-2
-                    text-sm
-                    font-semibold
-                    transition-colors
-                    duration-200
-                    ${
+                    `rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
                       isActive
-                        ? "text-orange-500"
-                        : "text-slate-700 hover:text-orange-500"
-                    }
-                    `
+                        ? "bg-orange-50 text-[#E65F0D]"
+                        : "text-[#35485A] hover:bg-white"
+                    }`
                   }
                 >
                   {link.name}
                 </NavLink>
-
               ))}
-
             </div>
 
-            {/* ================= DESKTOP ACTIONS ================= */}
-
-            <div className="hidden lg:flex items-center gap-3">
-
-              <a
-                href="tel:+919999999999"
-                className="
-                  inline-flex
-                  items-center
-                  gap-2
-                  px-3
-                  py-2
-                  text-sm
-                  font-semibold
-                  text-slate-700
-                  hover:text-orange-500
-                  transition
-                "
-              >
-                <FiPhone size={16} />
-                <span>Call Us</span>
-              </a>
-
-              {!isAuthenticated && <><Link to="/login" className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:text-orange-500">Login</Link><Link to="/register" className="rounded-xl border border-orange-500 px-3 py-2 text-sm font-semibold text-orange-500 hover:bg-orange-50">Register</Link><Link to="/contact" className="rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white hover:bg-orange-600">Get Started</Link></>}
-
-              {isAuthenticated && <div className="relative"><button type="button" onClick={() => setProfileOpen((previous) => !previous)} aria-expanded={profileOpen} className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:border-orange-300 hover:text-orange-500"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#102A43] text-xs font-bold text-white">{user?.name?.charAt(0).toUpperCase() || "U"}</span><span className="max-w-24 truncate">{user?.name || "Profile"}</span><FiChevronDown size={15} className={profileOpen ? "rotate-180" : ""}/></button>{profileOpen && <div className="absolute right-0 top-full mt-2 w-52 overflow-hidden rounded-2xl border border-slate-200 bg-white py-1 shadow-xl"><Link to="/dashboard" onClick={() => setProfileOpen(false)} className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50"><FiUser/>Dashboard</Link><Link to="/dashboard/profile" onClick={() => setProfileOpen(false)} className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50"><FiSettings/>My profile</Link><button type="button" onClick={() => { logout(); setProfileOpen(false); }} className="flex w-full items-center gap-3 border-t border-slate-100 px-4 py-3 text-left text-sm text-red-500 hover:bg-red-50"><FiLogOut/>Logout</button></div>}</div>}
-
-            </div>
-
-            {/* ================= MOBILE BUTTON ================= */}
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              className="
-                lg:hidden
-                w-10
-                h-10
-                rounded-xl
-                bg-slate-100
-                text-slate-800
-                flex
-                items-center
-                justify-center
-                hover:bg-orange-50
-                hover:text-orange-500
-                transition
-              "
-              aria-label={
-                mobileOpen
-                  ? "Close navigation"
-                  : "Open navigation"
-              }
-              aria-expanded={mobileOpen}
-            >
-
-              {mobileOpen ? (
-                <FiX size={22} />
-              ) : (
-                <FiMenu size={22} />
-              )}
-
-            </button>
-
-          </div>
-
-          {/* ================= MOBILE MENU ================= */}
-
-          <div
-            className={`
-              lg:hidden
-              overflow-hidden
-              transition-all
-              duration-300
-              ease-out
-              ${
-                mobileOpen
-                  ? "max-h-[500px] opacity-100"
-                  : "max-h-0 opacity-0"
-              }
-            `}
-          >
-
-            <div className="border-t border-slate-100 px-4 sm:px-5 py-4">
-
-              <div className="flex flex-col gap-1">
-
-                {navLinks.map((link) => (
-
-                  <NavLink
-                    key={link.name}
-                    to={link.path}
-                    onClick={closeMobileMenu}
-                    className={({ isActive }) =>
-                      `
-                      px-4
-                      py-3
-                      rounded-xl
-                      text-sm
-                      font-semibold
-                      transition
-                      ${
-                        isActive
-                          ? "bg-orange-50 text-orange-500"
-                          : "text-slate-700 hover:bg-slate-50"
-                      }
-                      `
-                    }
+            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-200/80 pt-3">
+              {isAuthenticated ? (
+                <>
+                  <Link
+                    to={dashboardPath}
+                    onClick={closeMenus}
+                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#102A43] px-3 text-sm font-semibold text-white"
                   >
-                    {link.name}
-                  </NavLink>
-
-                ))}
-
-              </div>
-
-              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-
-                {!isAuthenticated && <div className="grid grid-cols-2 gap-3 sm:col-span-2"><Link to="/login" onClick={closeMobileMenu} className="flex items-center justify-center rounded-xl border border-slate-200 py-3 text-sm font-semibold text-slate-700">Login</Link><Link to="/register" onClick={closeMobileMenu} className="flex items-center justify-center rounded-xl border border-orange-500 py-3 text-sm font-semibold text-orange-500">Register</Link></div>}
-                {isAuthenticated && <div className="grid grid-cols-2 gap-3 sm:col-span-2"><Link to="/dashboard" onClick={closeMobileMenu} className="flex items-center justify-center rounded-xl bg-[#102A43] py-3 text-sm font-semibold text-white">Dashboard</Link><button type="button" onClick={() => { logout(); closeMobileMenu(); }} className="rounded-xl border border-red-200 py-3 text-sm font-semibold text-red-500">Logout</button></div>}
-
-                <a
-                  href="tel:+919999999999"
-                  onClick={closeMobileMenu}
-                  className="
-                    flex
-                    items-center
-                    justify-center
-                    gap-2
-                    py-3
-                    rounded-xl
-                    border
-                    border-slate-200
-                    text-slate-700
-                    text-sm
-                    font-semibold
-                    hover:border-orange-300
-                    hover:text-orange-500
-                    transition
-                  "
-                >
-                  <FiPhone size={16} />
-                  Call Us
-                </a>
-
-                <Link
-                  to="/contact"
-                  onClick={closeMobileMenu}
-                  className="
-                    flex
-                    items-center
-                    justify-center
-                    gap-2
-                    py-3
-                    rounded-xl
-                    bg-orange-500
-                    hover:bg-orange-600
-                    text-white
-                    text-sm
-                    font-semibold
-                    transition
-                  "
-                >
-                  Get Started
-                  <FiArrowRight size={16} />
-                </Link>
-
-              </div>
-
+                    Dashboard
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      logout();
+                      closeMenus();
+                    }}
+                    className="min-h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-[#35485A]"
+                  >
+                    Log out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    onClick={closeMenus}
+                    className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-[#35485A]"
+                  >
+                    Log in
+                  </Link>
+                  <Link
+                    to="/register"
+                    onClick={closeMenus}
+                    className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[#F47721] bg-white px-3 text-sm font-semibold text-[#E65F0D]"
+                  >
+                    Register
+                  </Link>
+                </>
+              )}
+              <a
+                href={COMPANY_CONTACT.phoneHref}
+                onClick={closeMenus}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-[#35485A]"
+              >
+                <FiPhone aria-hidden="true" size={16} />
+                Call Us
+              </a>
+              <Link
+                to="/contact"
+                onClick={closeMenus}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#F47721] px-3 text-sm font-semibold text-white transition-colors hover:bg-[#E65F0D]"
+              >
+                Get a Quote
+                <FiArrowRight aria-hidden="true" size={16} />
+              </Link>
             </div>
-
           </div>
-
-        </nav>
-
-      </div>
-
+        )}
+      </nav>
     </header>
   );
 }

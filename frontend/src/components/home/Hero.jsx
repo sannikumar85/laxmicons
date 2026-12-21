@@ -1,25 +1,10 @@
 import { Link } from "react-router-dom";
-import {
-  FiArrowRight,
-  FiPlay,
-  FiUsers,
-  FiCompass,
-} from "react-icons/fi";
-import { FaBuilding } from "react-icons/fa";
+import { FiArrowRight } from "react-icons/fi";
 
 function Hero() {
   return (
     <section
-      className="
-        relative
-        min-h-[680px]
-        sm:min-h-[720px]
-        lg:min-h-[760px]
-        flex
-        items-center
-        overflow-hidden
-        bg-slate-900
-      "
+      className="relative flex min-h-[680px] items-center overflow-hidden bg-[#0B1F33] sm:min-h-[740px] lg:min-h-[790px]"
     >
       {/* =====================================================
           BACKGROUND IMAGE
@@ -28,14 +13,9 @@ function Hero() {
       <div className="absolute inset-0">
 
         <img
-          src="/images/consultancy-service.jpg"
-          alt="Construction consultancy by Laxmi Construction"
-          className="
-            w-full
-            h-full
-            object-cover
-            object-center
-          "
+          src="/images/homeland.jpg"
+          alt="Cable-stayed bridge spanning a river at sunset"
+          className="h-full w-full object-cover object-[58%_center]"
           fetchPriority="high"
           decoding="async"
         />
@@ -46,23 +26,12 @@ function Hero() {
           MAIN CONTENT
       ====================================================== */}
 
-      <div
-        className="
-          relative
-          z-10
-          w-full
-          max-w-7xl
-          mx-auto
-          px-4
-          sm:px-6
-          lg:px-8
-          pt-28
-          sm:pt-32
-          lg:pt-28
-        "
-      >
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F33]/95 via-[#0B1F33]/75 to-[#0B1F33]/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F33]/45 via-transparent to-[#0B1F33]/10" />
 
-        <div className="max-w-3xl xl:max-w-[46rem]">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 pb-12 pt-32 sm:px-6 sm:pb-14 sm:pt-36 lg:px-8 lg:pb-16 lg:pt-32">
+
+        <div className="max-w-3xl xl:max-w-[48rem]">
 
           {/* =================================================
               EYEBROW
@@ -70,69 +39,10 @@ function Hero() {
 
           <div className="hero-item hero-delay-0">
 
-            <div
-              className="
-                inline-flex
-                items-center
-                gap-2
-                rounded-full
-                border
-                border-white/15
-                bg-white/10
-                px-3.5
-                py-2
-                sm:px-4
-                backdrop-blur-md
-              "
-            >
-
-              <span
-                className="
-                  relative
-                  flex
-                  h-2
-                  w-2
-                "
-                aria-hidden="true"
-              >
-                {/* <span
-                  className="
-                    absolute
-                    inline-flex
-                    h-full
-                    w-full
-                    animate-ping
-                    rounded-full
-                    bg-orange-400
-                    opacity-60
-                  "
-                /> */}
-
-                <span
-                  className="
-                    relative
-                    inline-flex
-                    h-2
-                    w-2
-                    rounded-full
-                    bg-orange-500
-                  "
-                />
+            <div className="inline-flex items-center border-l-2 border-orange-500 pl-3">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/85">
+                Civil engineering &amp; construction
               </span>
-
-              <span
-                className="
-                  text-[10px]
-                  sm:text-xs
-                  font-semibold
-                  tracking-[0.16em]
-                  sm:tracking-[0.2em]
-                  text-white/90
-                "
-              >
-                BUILDING WITH PURPOSE
-              </span>
-
             </div>
 
           </div>
@@ -145,50 +55,20 @@ function Hero() {
             className="
               hero-item
               hero-delay-1
-              mt-6
-              text-[2.5rem]
+              mt-5
+              max-w-2xl
+              text-[2.65rem]
               leading-[1.08]
-              tracking-tight
-              font-extrabold
+              tracking-[-0.035em]
+              font-bold
               text-white
-              hero-title-3d
-
               sm:text-[3.75rem]
-              md:text-[4.25rem]
-
-              lg:text-[4.75rem]
-              xl:text-[5.25rem]
+              lg:text-[4.5rem]
             "
           >
 
-            Building Your
-
-            <span className="block mt-1">
-
-              Dreams Into{" "}
-
-              <span className="relative inline-block text-white">
-
-                Reality.
-
-                {/* Small underline */}
-                <span
-                  className="
-                    absolute
-                    left-0
-                    -bottom-2
-                    h-1
-                    w-14
-                    rounded-full
-                    bg-white
-                    sm:w-20
-                  "
-                  aria-hidden="true"
-                />
-
-              </span>
-
-            </span>
+            Building tomorrow.
+            <span className="block text-[#F47721]">Creating lasting value.</span>
 
           </h1>
 
@@ -204,8 +84,7 @@ function Hero() {
               max-w-2xl
               text-sm
               leading-7
-              text-orange-800
-              hero-copy-shadow
+              text-slate-100
 
               sm:text-base
               sm:leading-8
@@ -213,9 +92,8 @@ function Hero() {
               lg:text-lg
             "
           >
-            From residential homes to commercial spaces, we deliver
-            quality construction and professional consultancy designed
-            around your vision.
+            From thoughtful planning to reliable execution, we deliver
+            construction and consultancy solutions designed around your needs.
           </p>
 
           {/* =================================================
@@ -226,7 +104,7 @@ function Hero() {
             className="
               hero-item
               hero-delay-3
-              mt-8
+              mt-7
               flex
               flex-col
               gap-3
@@ -248,7 +126,7 @@ function Hero() {
                 justify-center
                 gap-2
                 rounded-xl
-                bg-orange-500
+                bg-[#F47721]
                 px-6
                 py-3.5
                 text-sm
@@ -263,7 +141,7 @@ function Hero() {
                 ease-out
 
                 hover:-translate-y-0.5
-                hover:bg-orange-600
+                hover:bg-[#E65F0D]
                 hover:shadow-xl
                 hover:shadow-orange-500/20
 
@@ -271,9 +149,7 @@ function Hero() {
               "
             >
 
-              <span>
-                Request a Consultation
-              </span>
+              <span>Discuss Your Project</span>
 
               <FiArrowRight
                 size={18}
@@ -300,7 +176,7 @@ function Hero() {
                 rounded-xl
                 border
                 border-white/35
-                bg-white/15
+                bg-white/10
                 px-6
                 py-3.5
                 text-sm
@@ -314,35 +190,13 @@ function Hero() {
 
                 hover:-translate-y-0.5
                 hover:border-white/40
-                hover:bg-white/15
+                hover:bg-white/20
 
                 active:translate-y-0
               "
             >
 
-              <span
-                className="
-                  flex
-                  h-7
-                  w-7
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-white/10
-                  transition
-                  duration-200
-                  group-hover:bg-orange-500
-                "
-              >
-                <FiPlay
-                  size={13}
-                  className="ml-0.5"
-                />
-              </span>
-
-              <span>
-                Explore Projects
-              </span>
+              <span>Explore Our Projects</span>
 
             </Link>
 
@@ -352,146 +206,17 @@ function Hero() {
               TRUST FEATURES
           ================================================== */}
 
-          <div
-            className="
-              hero-item
-              hero-delay-4
-          mt-9
-              max-w-3xl
-
-              border-t
-              border-white/15
-
-              pt-6
-              sm:mt-12
-              sm:pt-7
-            "
-          >
-
-            <div
-              className="
-                grid
-                grid-cols-1
-                gap-5
-
-                sm:grid-cols-3
-                sm:gap-4
-              "
-            >
-
-              <HeroFeature
-                icon={<FaBuilding size={17} />}
-                title="Quality Builds"
-                description="Built to last"
-              />
-
-              <HeroFeature
-                icon={<FiCompass size={19} />}
-                title="Expert Planning"
-                description="Clear & reliable"
-              />
-
-              <HeroFeature
-                icon={<FiUsers size={18} />}
-                title="Skilled Team"
-                description="Experienced professionals"
-              />
-
-            </div>
-
+          <div className="hero-item hero-delay-4 mt-9 grid max-w-3xl gap-3 border-t border-white/20 pt-5 text-sm text-white/90 sm:grid-cols-3">
+            <span>Residential &amp; commercial expertise</span>
+            <span>Professional project planning</span>
+            <span>Quality-focused execution</span>
           </div>
 
         </div>
 
       </div>
 
-      {/* =====================================================
-          SCROLL INDICATOR
-      ====================================================== */}
-
-      <div
-        className="
-          absolute
-          bottom-7
-          left-1/2
-          hidden
-          -translate-x-1/2
-          flex-col
-          items-center
-          gap-2
-          text-white/50
-
-          md:flex
-        "
-        aria-hidden="true"
-      >
-
-        <span
-          className="
-            text-[9px]
-            font-semibold
-            uppercase
-            tracking-[0.3em]
-          "
-        >
-          Scroll
-        </span>
-
-        <span className="hero-scroll-line" />
-
-      </div>
-
     </section>
-  );
-}
-
-/* =========================================================
-   HERO FEATURE COMPONENT
-========================================================= */
-
-function HeroFeature({
-  icon,
-  title,
-  description,
-}) {
-  return (
-    <div className="flex items-center gap-3">
-
-      {/* Icon */}
-
-      <div
-        className="
-          flex
-          h-10
-          w-10
-          shrink-0
-          items-center
-          justify-center
-          rounded-xl
-          border
-          border-orange-400/20
-          bg-orange-500/10
-          text-orange-400
-        "
-      >
-        {icon}
-      </div>
-
-      {/* Text */}
-
-      <div className="min-w-0">
-
-        <p className="truncate text-sm font-semibold text-white">
-          {title}
-        </p>
-
-        <p className="mt-0.5 text-xs text-white/55">
-          {description}
-        </p>
-
-      </div>
-
-    </div>
   );
 }
 

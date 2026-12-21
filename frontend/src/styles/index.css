@@ -82,6 +82,7 @@ body {
   color: var(--text-primary);
 
   font-family:
+    "Inter Variable",
     Inter,
     ui-sans-serif,
     system-ui,
@@ -95,6 +96,22 @@ body {
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.home-page h1,
+.home-page h2,
+.home-page h3,
+.about-page h1,
+.about-page h2,
+.about-page h3 {
+  font-family:
+    "Manrope Variable",
+    Manrope,
+    "Inter Variable",
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
 }
 
 button,
@@ -122,6 +139,19 @@ canvas {
 
 img {
   height: auto;
+}
+
+.site-nav-logo {
+  width: 8rem;
+  height: 3rem;
+  object-fit: contain;
+}
+
+@media (min-width: 640px) {
+  .site-nav-logo {
+    width: 9rem;
+    height: 3.5rem;
+  }
 }
 
 a {

@@ -7,6 +7,8 @@ import AuthContextProvider from "./context/AuthContext";
 import UserContextProvider from "./context/UserContext";
 import NotificationContextProvider from "./context/NotificationContext";
 
+import "@fontsource-variable/inter";
+import "@fontsource-variable/manrope";
 import "./styles/index.css";
 import "./styles/animations.css";
 

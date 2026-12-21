@@ -12,7 +12,7 @@ const PublicLayout = () => {
       <Navbar />
 
       {/* Main Content */}
-      <main className="min-w-0 flex-1">
+      <main id="top" className="min-w-0 flex-1">
         <Outlet />
       </main>
 

@@ -11,6 +11,7 @@ import {
 } from "react-icons/fi";
 import Button from "../common/Button";
 import { assetUrl } from "../../utils/assetUrl";
+import { COMPANY_CONTACT } from "../../utils/constants";
 
 const ProjectDetails = ({
   project,
@@ -276,7 +277,7 @@ const ProjectDetails = ({
               </Button>
 
               <a
-                href="tel:+919999999999"
+                href={COMPANY_CONTACT.phoneHref}
                 className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/20 text-sm font-semibold text-white transition-all duration-300 hover:bg-white/10"
               >
                 <FiPhone size={16} />
